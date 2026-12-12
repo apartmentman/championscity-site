@@ -821,19 +821,30 @@ input[type="date"].inp{color:#111}
   .logo img{height:26px}
   .burger{width:22px;margin-left:14px}
   .slide{padding-bottom:56px}
-  .sd-home{padding-bottom:0}
 
-  /* 히어로 */
-  .hero-badge{left:12px;top:calc(var(--hd) + 9px);height:24px;padding:0 10px;font-size:9.5px;gap:5px}
-  .hero-inner{padding:calc(var(--hd) + 46px) 18px 0}
-  .hero-logo{height:26px}
-  .hero-title{margin-top:8px;font-size:30px;line-height:1.2}
-  .hero-sub{margin-top:8px;font-size:11.5px;line-height:1.6}
-  .hero-sub .dot{margin:0 4px;color:#8a93a1}
+  /* 히어로: 조감도는 잘리지 않게 전체 폭으로, 텍스트는 그 아래 밝은 영역에 배치 */
+  .sd-home{
+    height:auto;min-height:100svh;display:flex;flex-direction:column;
+    padding-top:var(--hd);padding-bottom:calc(56px + env(safe-area-inset-bottom));
+    background:#fff;
+  }
+  .hero-full{position:relative;inset:auto;order:1;flex:0 0 auto;width:100%;background:#eef2f6}
+  .hero-full > img{
+    position:static;width:100%;height:auto;object-fit:contain;object-position:50% 50%;
+    filter:brightness(1.04) saturate(1.03);
+  }
+  .hero-sky{display:none}
+  .hero-inner{
+    order:2;height:auto;flex:1 1 auto;justify-content:center;
+    padding:16px 20px 8px;
+  }
+  .hero-badge{position:static;align-self:center;margin:0;height:26px;padding:0 12px;font-size:10.5px;gap:5px}
+  .hero-logo{height:32px;margin-top:16px}
+  .hero-title{margin-top:13px;font-size:31px;line-height:1.2}
+  .hero-sub{margin-top:11px;font-size:12.5px;line-height:1.6;color:#3d4552}
+  .hero-sub .dot{margin:0 5px;color:#8a93a1}
   .hero-sub br{display:none}
-  .hero-cta{margin-top:14px;height:44px;padding:0 26px;font-size:13px}
-  .hero-sky{background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.96) 16%,rgba(255,255,255,.86) 28%,rgba(255,255,255,.62) 38%,rgba(255,255,255,.28) 47%,rgba(255,255,255,0) 56%)}
-  .hero-full > img{object-position:52% 60%}
+  .hero-cta{margin-top:20px;height:48px;padding:0 32px;font-size:14px}
 
   /* unit */
   .sd-unit{height:auto;min-height:100svh;display:block}
@@ -935,7 +946,10 @@ input[type="date"].inp{color:#111}
   .chip span{min-width:62px;height:36px;font-size:12px;padding:0 10px}
 }
 @media (max-width:420px){
-  .hero-title{font-size:26px}
+  .hero-title{font-size:26px;margin-top:10px}
+  .hero-logo{height:28px;margin-top:12px}
+  .hero-sub{font-size:11.5px;margin-top:8px}
+  .hero-cta{margin-top:14px;height:44px;padding:0 26px;font-size:13px}
   .up-tab b{font-size:12px}
   .up-tab span{font-size:8.5px}
   .up-sub{height:28px;padding:0 9px;font-size:10.5px}
@@ -1326,8 +1340,8 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
       <img src="img/hero-main.jpg" alt="더현대 광주 백화점과 챔피언스시티 1차 단지 전경 (공식 조감도)">
       <div class="hero-sky"></div>
     </div>
-    <p class="hero-badge"><i></i>사전 방문예약제</p>
     <div class="hero-inner">
+      <p class="hero-badge"><i></i>사전 방문예약제</p>
       <img class="hero-logo" src="assets/logo-co.svg" alt="ALL NEW CHAMPIONS CITY" width="622" height="162">
       <h1 class="hero-title">광주 챔피언스시티</h1>
       <p class="hero-sub">선착순 동·호 지정 계약 진행중<span class="dot">·</span>계약조건 안심보장제</p>
@@ -2821,16 +2835,16 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
           </div>
 
           <div class="fld">
-            <label for="rDate">방문 희망일 <span class="req">*</span></label>
-            <input class="inp" id="rDate" name="visitDate" type="date" required>
+            <label for="rDate">방문 희망일 <span class="opt">(선택)</span></label>
+            <input class="inp" id="rDate" name="visitDate" type="date">
             <p class="date-echo" id="dateEcho" aria-live="polite"></p>
             <p class="err" data-err="date">오늘 이후의 방문 희망일을 선택해 주세요.</p>
           </div>
 
           <div class="fld">
-            <label for="rTime">희망 시간대 <span class="req">*</span></label>
-            <select class="inp" id="rTime" name="timeSlot" required>
-              <option value="">선택해 주세요</option>
+            <label for="rTime">희망 시간대 <span class="opt">(선택)</span></label>
+            <select class="inp" id="rTime" name="timeSlot">
+              <option value="">선택 안 함 (일정 미정)</option>
               <option value="10:00">10:00</option>
               <option value="10:30">10:30</option>
               <option value="11:00">11:00</option>
@@ -3351,8 +3365,8 @@ function validate() {
   if (!(digits.length >= 9 && digits.length <= 11 && digits.startsWith("0"))) { setErr("phone"); firstBad = firstBad || fPhone; } else clearErr("phone");
 
   const today = todayISO();
-  if (!fDate.value || fDate.value < today) { setErr("date"); firstBad = firstBad || fDate; } else clearErr("date");
-  if (!fTime.value) { setErr("time"); firstBad = firstBad || fTime; } else clearErr("time");
+  if (fDate.value && fDate.value < today) { setErr("date"); firstBad = firstBad || fDate; } else clearErr("date");
+  clearErr("time");
   if (!fConsent.checked) { setErr("consent"); firstBad = firstBad || fConsent; } else clearErr("consent");
 
   if (firstBad) {
@@ -3449,8 +3463,8 @@ form.addEventListener("submit", async (e) => {
   const rows = [
     ["성함", data.name],
     ["연락처", data.phone],
-    ["방문 희망일", prettyDate(data.visitDate)],
-    ["희망 시간대", data.timeSlot],
+    ["방문 희망일", data.visitDate ? prettyDate(data.visitDate) : "일정 미정"],
+    ["희망 시간대", data.timeSlot || "일정 미정"],
     ["관심 평형", data.unitType]
   ];
 
@@ -3465,7 +3479,7 @@ form.addEventListener("submit", async (e) => {
           ? { "Content-Type": "text/plain;charset=utf-8" }
           : { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(isFormSubmit
-          ? { _subject: "챔피언스시티 방문예약 · " + data.name + " · " + data.visitDate, ...data }
+          ? { _subject: "챔피언스시티 방문예약 · " + data.name + " · " + (data.visitDate || "일정 미정"), ...data }
           : data)
       });
       if (!res.ok && res.type !== "opaque") throw new Error("HTTP " + res.status);
