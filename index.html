@@ -380,17 +380,6 @@ html[data-tone="red"] .sn-dot em{color:#fff}
 }
 .hero-cta:hover{background:var(--red-d);transform:translateY(-2px);box-shadow:0 16px 30px rgba(180,40,0,.3)}
 .hero-cta svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;margin-left:8px}
-/* CTA 아래 부담 없는 안내 한 줄 */
-.hero-note{
-  margin-top:clamp(12px,1.8vh,20px);
-  display:inline-block;max-width:min(94%,560px);
-  padding:10px clamp(16px,1.8vw,24px);border-radius:14px;
-  background:rgba(255,255,255,.93);border:1px solid rgba(17,17,17,.06);
-  box-shadow:0 6px 18px rgba(20,30,45,.08);
-  font-size:clamp(12.5px,1vw,14.5px);color:#414855;letter-spacing:-.012em;line-height:1.7;
-  text-wrap:balance;
-}
-.hero-note em{font-style:normal;color:var(--red);font-weight:600;white-space:nowrap}
 
 /* ---------- 5. UNIT PLAN ---------- */
 .sd-unit{background:#f8fafc}
@@ -843,7 +832,6 @@ input[type="date"].inp{color:#111}
   .hero-sub .dot{margin:0 4px;color:#8a93a1}
   .hero-sub br{display:none}
   .hero-cta{margin-top:14px;height:44px;padding:0 26px;font-size:13px}
-  .hero-note{margin-top:12px;max-width:100%;padding:10px 14px;border-radius:12px;font-size:12.5px;line-height:1.7}
   .hero-sky{background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.96) 16%,rgba(255,255,255,.86) 28%,rgba(255,255,255,.62) 38%,rgba(255,255,255,.28) 47%,rgba(255,255,255,0) 56%)}
   .hero-full > img{object-position:52% 60%}
 
@@ -1344,7 +1332,6 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
       <h1 class="hero-title">광주 챔피언스시티</h1>
       <p class="hero-sub">선착순 동·호 지정 계약 진행중<span class="dot">·</span>계약조건 안심보장제</p>
       <a class="hero-cta js-open-reserve" href="#reserve">내부관람 신청</a>
-      <p class="hero-note">분양가 · 잔여 동호수 · 계약조건 안심보장제 혜택을 <em>방문예약</em> 또는 <em>문자 안내</em>로 편하게 받아 보실 수 있습니다.</p>
     </div>
   </section>
 
@@ -2807,16 +2794,16 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
 
     <div class="rp-form">
       <h3>방문예약 신청</h3>
-      <p class="sub">성함과 연락처를 남겨 주시면 접수됩니다. <i>*</i></p>
+      <p class="sub">필수 항목을 입력해 주세요. <i>*</i></p>
 
       <div class="rp-aid">
-        <p class="aid-ttl">방문 전에 미리 받아 보실 수 있는 안내</p>
+        <p class="aid-ttl">예약 후 모델하우스 방문 시 안내 사항</p>
         <ul>
-          <li>타입별 분양가 · 잔여 동호수 안내</li>
-          <li>계약조건 안심보장제 상세 안내</li>
-          <li>모델하우스 1:1 관람 일정 조율</li>
+          <li>타입별 분양가 상세 안내</li>
+          <li>계약조건 안심보장제 안내</li>
+          <li>모델하우스 1:1 내부 관람 및 상담</li>
         </ul>
-        <p class="aid-note">방문 일정이 아직 정해지지 않으셨다면 연락처만 남겨 두셔도 됩니다. 분양가와 잔여 동호수 자료를 문자로 먼저 안내해 드립니다.</p>
+        <p class="aid-note">방문예약을 남겨 주시면 담당자가 확인 후 방문 일정에 맞춰 자세히 안내해 드립니다.</p>
       </div>
 
       <form id="reservationForm" novalidate autocomplete="off" onsubmit="return false">
@@ -2834,16 +2821,16 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
           </div>
 
           <div class="fld">
-            <label for="rDate">방문 희망일 <span class="opt">(선택)</span></label>
-            <input class="inp" id="rDate" name="visitDate" type="date">
+            <label for="rDate">방문 희망일 <span class="req">*</span></label>
+            <input class="inp" id="rDate" name="visitDate" type="date" required>
             <p class="date-echo" id="dateEcho" aria-live="polite"></p>
-            <p class="err" data-err="date">오늘 이후 날짜를 선택해 주세요.</p>
+            <p class="err" data-err="date">오늘 이후의 방문 희망일을 선택해 주세요.</p>
           </div>
 
           <div class="fld">
-            <label for="rTime">희망 시간대 <span class="opt">(선택)</span></label>
-            <select class="inp" id="rTime" name="timeSlot">
-              <option value="">선택 안 함 (일정 미정)</option>
+            <label for="rTime">희망 시간대 <span class="req">*</span></label>
+            <select class="inp" id="rTime" name="timeSlot" required>
+              <option value="">선택해 주세요</option>
               <option value="10:00">10:00</option>
               <option value="10:30">10:30</option>
               <option value="11:00">11:00</option>
@@ -3364,8 +3351,8 @@ function validate() {
   if (!(digits.length >= 9 && digits.length <= 11 && digits.startsWith("0"))) { setErr("phone"); firstBad = firstBad || fPhone; } else clearErr("phone");
 
   const today = todayISO();
-  if (fDate.value && fDate.value < today) { setErr("date"); firstBad = firstBad || fDate; } else clearErr("date");
-  clearErr("time");
+  if (!fDate.value || fDate.value < today) { setErr("date"); firstBad = firstBad || fDate; } else clearErr("date");
+  if (!fTime.value) { setErr("time"); firstBad = firstBad || fTime; } else clearErr("time");
   if (!fConsent.checked) { setErr("consent"); firstBad = firstBad || fConsent; } else clearErr("consent");
 
   if (firstBad) {
@@ -3462,8 +3449,8 @@ form.addEventListener("submit", async (e) => {
   const rows = [
     ["성함", data.name],
     ["연락처", data.phone],
-    ["방문 희망일", data.visitDate ? prettyDate(data.visitDate) : "일정 미정"],
-    ["희망 시간대", data.timeSlot || "일정 미정"],
+    ["방문 희망일", prettyDate(data.visitDate)],
+    ["희망 시간대", data.timeSlot],
     ["관심 평형", data.unitType]
   ];
 
@@ -3478,7 +3465,7 @@ form.addEventListener("submit", async (e) => {
           ? { "Content-Type": "text/plain;charset=utf-8" }
           : { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(isFormSubmit
-          ? { _subject: "챔피언스시티 방문예약 · " + data.name + " · " + (data.visitDate || "일정 미정"), ...data }
+          ? { _subject: "챔피언스시티 방문예약 · " + data.name + " · " + data.visitDate, ...data }
           : data)
       });
       if (!res.ok && res.type !== "opaque") throw new Error("HTTP " + res.status);
@@ -3494,15 +3481,11 @@ form.addEventListener("submit", async (e) => {
 
     openModal({
       ok: true,
-      title: (data.visitDate || data.timeSlot) ? "방문예약이 접수되었습니다" : "신청이 접수되었습니다",
+      title: "방문예약이 접수되었습니다",
       no: "접수번호 " + data.reservationNo,
-      body: data.name + "님, " + ((data.visitDate || data.timeSlot)
-        ? "방문예약 신청이 정상 접수되었습니다.\n담당자가 확인 후 순차적으로 연락드립니다."
-        : "연락처가 접수되었습니다.\n담당자가 확인 후 연락드려 분양가와 잔여 동호수 자료를 안내해 드립니다."),
+      body: data.name + "님, 방문예약 신청이 정상 접수되었습니다.\n담당자가 확인 후 순차적으로 연락드립니다.",
       rows,
-      note: (data.visitDate || data.timeSlot)
-        ? "※ 방문 가능 시간은 확인 후 개별 안내드립니다. 급하신 경우 " + TEL_DISPLAY + "로 연락 주세요."
-        : "※ 원하시는 일정이 정해지면 담당자에게 말씀해 주십시오. 급하신 경우 " + TEL_DISPLAY + "로 연락 주세요."
+      note: "※ 방문 가능 시간은 확인 후 개별 안내드립니다. 급하신 경우 " + TEL_DISPLAY + "로 연락 주세요."
     });
   } catch (err) {
     // 서버 전송에 실패해도 상담 내역을 이 브라우저에 남겨 둡니다(?list=1 에서 '미전송'으로 표시)
