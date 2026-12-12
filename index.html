@@ -3494,11 +3494,15 @@ form.addEventListener("submit", async (e) => {
 
     openModal({
       ok: true,
-      title: "방문예약이 접수되었습니다",
+      title: (data.visitDate || data.timeSlot) ? "방문예약이 접수되었습니다" : "신청이 접수되었습니다",
       no: "접수번호 " + data.reservationNo,
-      body: data.name + "님, 방문예약 신청이 정상 접수되었습니다.\n담당자가 확인 후 순차적으로 연락드립니다.",
+      body: data.name + "님, " + ((data.visitDate || data.timeSlot)
+        ? "방문예약 신청이 정상 접수되었습니다.\n담당자가 확인 후 순차적으로 연락드립니다."
+        : "연락처가 접수되었습니다.\n담당자가 확인 후 연락드려 분양가와 잔여 동호수 자료를 안내해 드립니다."),
       rows,
-      note: "※ 방문 가능 시간은 확인 후 개별 안내드립니다. 급하신 경우 " + TEL_DISPLAY + "로 연락 주세요."
+      note: (data.visitDate || data.timeSlot)
+        ? "※ 방문 가능 시간은 확인 후 개별 안내드립니다. 급하신 경우 " + TEL_DISPLAY + "로 연락 주세요."
+        : "※ 원하시는 일정이 정해지면 담당자에게 말씀해 주십시오. 급하신 경우 " + TEL_DISPLAY + "로 연락 주세요."
     });
   } catch (err) {
     // 서버 전송에 실패해도 상담 내역을 이 브라우저에 남겨 둡니다(?list=1 에서 '미전송'으로 표시)
