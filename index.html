@@ -112,6 +112,7 @@
   --gold-1:#d8b878;
   --gold-2:#a97f37;
   --hd:76px;
+  --mbar-h:0px;
   --pad:min(70px, 3.65vw);
   --cx:min(160px, 8.34vw);
   --ease:cubic-bezier(.22,.61,.24,1);
@@ -622,8 +623,8 @@ html[data-tone="red"] .sn-dot em{color:#fff}
 .land-terms p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ---------- 9. 푸터 ---------- */
-.foot-slide{background:#000;color:#fff;display:flex;align-items:flex-end;height:50vh;min-height:420px;scroll-snap-align:end}
-.foot-in{width:100%;padding:0 var(--pad) 34px;font-size:13px;color:rgba(255,255,255,.82)}
+.foot-slide{background:#000;color:#fff;display:flex;align-items:flex-end;height:auto;min-height:50vh;scroll-snap-align:end;border-top:1px solid rgba(255,255,255,.14)}
+.foot-in{width:100%;padding:0 var(--pad) calc(34px + var(--mbar-h));font-size:13px;color:rgba(255,255,255,.82)}
 .foot-top{display:flex;justify-content:flex-end;padding:0 0 14px}
 .foot-top button{display:flex;align-items:center;gap:8px;font-family:"Jost",sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.16em;color:#fff}
 .foot-top svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6}
@@ -636,6 +637,95 @@ html[data-tone="red"] .sn-dot em{color:#fff}
 .foot-ori{font-size:12.5px;color:rgba(255,255,255,.62);line-height:1.9}
 .foot-copy{font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.04em;margin-top:12px;font-family:"Jost",sans-serif}
 .foot-op{font-size:11.5px;color:rgba(255,255,255,.4);letter-spacing:.01em;margin-top:14px;line-height:1.7}
+
+
+/* ---------- 9-1. 메인 흐름 : 더현대 광주 / 커뮤니티 / 단지배치도 / 방문예약 ---------- */
+.lnk{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;background:var(--red);color:#fff;font-size:14px;font-weight:600;letter-spacing:-.01em;transition:background .2s,transform .2s}
+.lnk:hover{background:var(--red-d)}
+.lnk svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2}
+.lnk.ghost{background:transparent;color:#222;border:1px solid #d5d2ca}
+.lnk.ghost:hover{background:rgba(0,0,0,.05)}
+
+/* 더현대 광주 */
+.sd-hy{background:#0d0d0d;color:#fff}
+.hy-bg{position:absolute;inset:0;overflow:hidden}
+.hy-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 56%}
+.hy-veil{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.66) 32%,rgba(0,0,0,.14) 60%,rgba(0,0,0,0) 78%),
+             linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,0) 24%,rgba(0,0,0,.52) 100%)}
+.hy-copy{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:min(640px,48vw);padding:calc(var(--hd) + 22px) 0 clamp(24px,4vh,46px) var(--cx)}
+.hy-copy .kicker{color:#fff}
+.hy-copy h2{margin-top:clamp(12px,2vh,18px);font-size:clamp(24px,2.45vw,42px);font-weight:700;line-height:1.3;letter-spacing:-.035em;color:#fff}
+.hy-copy h2 b{display:block;font-weight:700}
+.hy-lead{margin-top:clamp(10px,1.8vh,16px);font-size:clamp(12.8px,1vw,16px);line-height:1.85;color:rgba(255,255,255,.86);letter-spacing:-.01em}
+.hy-stats{display:flex;gap:clamp(18px,2.6vw,44px);margin-top:clamp(16px,2.8vh,28px);padding-top:clamp(12px,2vh,20px);border-top:1px solid rgba(255,255,255,.26)}
+.hy-stats li span{display:block;font-size:11.5px;color:rgba(255,255,255,.62);letter-spacing:.04em}
+.hy-stats li b{display:block;margin-top:4px;font-family:"Jost","Noto Sans KR",sans-serif;font-size:clamp(18px,1.6vw,28px);font-weight:600;line-height:1.15;color:#fff}
+.hy-stats li b em{font-family:"Noto Sans KR",sans-serif;font-size:12px;font-weight:400;color:rgba(255,255,255,.74);margin-left:3px}
+.hy-note{margin-top:clamp(12px,2vh,18px);font-size:12.5px;line-height:1.75;color:rgba(255,255,255,.72)}
+.hy-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(16px,2.6vh,28px)}
+.hy-btns .lnk.ghost{color:#fff;border-color:rgba(255,255,255,.48)}
+.hy-btns .lnk.ghost:hover{background:rgba(255,255,255,.14)}
+
+/* 커뮤니티 */
+.sd-cm{background:var(--cream)}
+.cm-wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--hd) + 20px) var(--cx) clamp(22px,3.4vh,40px)}
+.cm-head h2{margin-top:clamp(10px,1.6vh,16px);font-size:clamp(23px,2.35vw,40px);font-weight:700;line-height:1.3;letter-spacing:-.035em;color:#111}
+.cm-head h2 b{display:block;font-weight:700}
+.cm-lead{margin-top:10px;font-size:clamp(12.8px,.98vw,15.5px);line-height:1.8;color:#5c6470;letter-spacing:-.01em}
+.cm-fac{display:flex;flex-wrap:wrap;gap:7px;margin-top:clamp(12px,2vh,20px)}
+.cm-fac li{padding:6px 13px;background:#fff;border:1px solid #e5e2da;font-size:12.3px;color:#4a4f57;letter-spacing:-.01em}
+.cm-imgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:clamp(14px,2.4vh,26px)}
+.cm-imgs figure{position:relative;overflow:hidden;background:#ddd9d0}
+.cm-imgs img{width:100%;height:clamp(140px,26vh,270px);object-fit:cover;transition:transform .5s var(--ease)}
+.cm-imgs figure:hover img{transform:scale(1.04)}
+.cm-imgs figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.62));color:#fff;font-size:12px;letter-spacing:.01em}
+.cm-foot{display:flex;justify-content:flex-end;margin-top:clamp(12px,2vh,22px)}
+
+/* 단지배치도 */
+.sd-chart{background:#fff}
+.ch-wrap{height:100%;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(18px,3vw,52px);padding:calc(var(--hd) + 18px) var(--cx) clamp(20px,3.2vh,38px)}
+.ch-copy{min-width:0}
+.ch-copy h2{margin-top:clamp(10px,1.6vh,16px);font-size:clamp(22px,2.15vw,36px);font-weight:700;line-height:1.32;letter-spacing:-.035em;color:#111}
+.ch-copy h2 b{display:block;font-weight:700}
+.ch-lead{margin-top:10px;font-size:clamp(12.8px,.95vw,15px);line-height:1.8;color:#5c6470;letter-spacing:-.01em}
+.ch-types{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(14px,2.2vh,22px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ch-types li{padding:10px 2px;text-align:center;border-right:1px solid #f0eee9}
+.ch-types li:last-child{border-right:0}
+.ch-types span{display:block;font-size:11px;color:#8d939c}
+.ch-types b{display:block;margin-top:3px;font-family:"Jost",sans-serif;font-size:clamp(15px,1.3vw,21px);font-weight:600;color:#111}
+.ch-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(14px,2.2vh,22px)}
+.ch-note{margin-top:12px;font-size:11.5px;line-height:1.7;color:#9aa0a8}
+.ch-fig{align-self:center;display:block;background:transparent;border:0;padding:0}
+.ch-fig img{display:block;width:100%;height:auto;border:1px solid #e9e6df}
+
+/* 방문예약 */
+.sd-rsv{background:#0d0d0d;color:#fff}
+.rsv-wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:1360px;margin:0 auto;padding:calc(var(--hd) + 26px) var(--cx) clamp(24px,4vh,46px)}
+.rsv-main{min-width:0}
+.rsv-side{margin-top:clamp(20px,3.2vh,34px);border-top:1px solid rgba(255,255,255,.18);padding-top:clamp(14px,2.2vh,22px)}
+.rsv-side .side-ttl{font-family:"Jost",sans-serif;font-size:11.5px;letter-spacing:.18em;color:var(--gold-1)}
+.rsv-side dl{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 26px}
+.rsv-side dt{font-size:11.5px;color:rgba(255,255,255,.5);letter-spacing:.05em}
+.rsv-side dd{margin:4px 0 0;font-size:14px;color:#fff;line-height:1.65;letter-spacing:-.01em}
+.rsv-side dd a{color:#fff;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:1px}
+.sd-rsv .kicker{color:#fff}
+.rsv-wrap h2{margin-top:clamp(10px,1.8vh,16px);font-size:clamp(28px,2.9vw,48px);font-weight:700;letter-spacing:-.035em;line-height:1.15;color:#fff}
+.rsv-lead{margin-top:clamp(10px,1.6vh,14px);max-width:660px;font-size:clamp(12.8px,.98vw,15.5px);line-height:1.85;color:rgba(255,255,255,.74);letter-spacing:-.01em}
+.rsv-tel{display:inline-flex;align-items:baseline;gap:14px;align-self:flex-start;margin-top:clamp(16px,2.8vh,30px);font-family:"Jost",sans-serif;font-size:clamp(30px,3.4vw,56px);font-weight:600;letter-spacing:.01em;color:#fff;line-height:1}
+.rsv-tel span{font-family:"Noto Sans KR",sans-serif;font-size:12.5px;font-weight:400;color:rgba(255,255,255,.58);letter-spacing:.06em}
+.rsv-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(16px,2.6vh,28px);border-top:1px solid rgba(255,255,255,.18);padding-top:clamp(14px,2.2vh,22px)}
+.rsv-steps li{display:flex;flex-direction:column;gap:3px}
+.rsv-steps b{font-family:"Jost",sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--gold-1)}
+.rsv-steps span{font-size:15px;font-weight:600;color:#fff;letter-spacing:-.01em}
+.rsv-steps em{font-style:normal;font-size:12.5px;color:rgba(255,255,255,.58);line-height:1.6}
+.rsv-badge{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:clamp(14px,2.4vh,24px);font-size:12.5px;color:rgba(255,255,255,.84);letter-spacing:-.01em}
+.rsv-badge i{width:6px;height:6px;border-radius:50%;background:var(--red);flex:0 0 auto}
+.rsv-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(14px,2.2vh,24px)}
+.rsv-btns .lnk{height:54px;padding:0 30px;font-size:15px}
+.rsv-btns .lnk.ghost{color:#fff;border-color:rgba(255,255,255,.46)}
+.rsv-btns .lnk.ghost:hover{background:rgba(255,255,255,.14)}
+.rsv-note{margin-top:14px;font-size:12px;color:rgba(255,255,255,.46);line-height:1.7}
 
 /* ---------- 10. 방문예약 (예약 페이지) ---------- */
 #reservePage{
@@ -654,7 +744,7 @@ html[data-tone="red"] .sn-dot em{color:#fff}
 .rp-bar .rp-tel{margin-left:auto;font-family:"Jost",sans-serif;font-size:15px;color:#111;letter-spacing:.03em}
 .rp-bar .rp-close{margin-left:22px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#555}
 .rp-bar .rp-close svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8}
-.rp-in{max-width:1320px;margin:0 auto;padding:clamp(30px,5vh,70px) var(--pad) 90px;display:grid;grid-template-columns:340px 1fr;gap:clamp(30px,5vw,90px)}
+.rp-in{max-width:1320px;margin:0 auto;padding:clamp(30px,5vh,70px) var(--pad) calc(90px + env(safe-area-inset-bottom));display:grid;grid-template-columns:340px 1fr;gap:clamp(30px,5vw,90px)}
 .rp-copy .kicker{color:#111}
 .rp-copy h2{font-size:clamp(26px,2.1vw,38px);color:#111;font-weight:700;margin-top:22px;letter-spacing:-.02em}
 .rp-copy .lead{margin-top:14px;font-size:13.5px;line-height:1.9;color:#777}
@@ -799,7 +889,7 @@ input[type="date"].inp{color:#111}
   .land-spec{display:none}
 }
 @media (max-width:768px){
-  :root{--hd:56px;--pad:18px;--cx:20px}
+  :root{--hd:56px;--pad:18px;--cx:20px;--mbar-h:calc(56px + env(safe-area-inset-bottom))}
   body{font-size:15px}
   .side-nav{display:none}
   .qbar{display:none}
@@ -820,12 +910,48 @@ input[type="date"].inp{color:#111}
   .logo svg{width:30px;height:27px}
   .logo img{height:26px}
   .burger{width:22px;margin-left:14px}
-  .slide{padding-bottom:56px}
+  .slide{padding-bottom:var(--mbar-h)}
 
+  /* 메인 흐름 섹션(더현대·커뮤니티·단지배치도·방문예약): 내용 높이에 맞춰 잘리지 않게 */
+  .sd-hy,.sd-cm,.sd-chart,.sd-rsv{height:auto;min-height:100svh}
+  .sd-hy{padding-top:var(--hd);padding-bottom:0}
+  .hy-bg{position:relative;inset:auto;height:auto;aspect-ratio:5/4;flex:0 0 auto}
+  .hy-bg img{object-position:46% 58%}
+  .hy-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,rgba(13,13,13,0),#0d0d0d)}
+  .hy-veil{display:none}
+  .hy-copy{height:auto;min-height:0;max-width:none;justify-content:flex-start;padding:20px 20px calc(var(--mbar-h) + 26px)}
+  .hy-copy h2{font-size:25px}
+  .hy-lead{font-size:12.8px;line-height:1.8}
+  .hy-stats{gap:16px;flex-wrap:wrap}
+  .hy-stats li b{font-size:18px}
+  .hy-note{font-size:11.8px}
+  .hy-btns .lnk{flex:1 1 auto;padding:0 14px;font-size:13px}
+  .cm-wrap{min-height:calc(100svh - var(--mbar-h));justify-content:center;padding:calc(var(--hd) + 22px) 20px calc(var(--mbar-h) + 26px)}
+  .cm-head h2{font-size:23px}
+  .cm-fac li{padding:5px 10px;font-size:11.5px}
+  .cm-imgs{grid-template-columns:1fr 1fr;gap:6px}
+  .cm-imgs img{height:clamp(108px,15svh,140px)}
+  .cm-imgs figcaption{padding:18px 8px 8px;font-size:10.5px}
+  .cm-foot .lnk{flex:1}
+  .ch-wrap{display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-height:calc(100svh - var(--mbar-h));gap:18px;padding:calc(var(--hd) + 14px) 20px calc(var(--mbar-h) + 26px)}
+  .ch-fig{order:-1;flex:0 0 auto}
+  .ch-fig img{border:0}
+  .ch-copy h2{font-size:22px}
+  .ch-types li{padding:8px 0}
+  .ch-btns .lnk{flex:1 1 auto;padding:0 14px;font-size:13px}
+  .rsv-wrap{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - var(--mbar-h));padding:calc(var(--hd) + 40px) 20px calc(var(--mbar-h) + 26px)}
+  .rsv-side{display:none}
+  .rsv-wrap h2{font-size:29px}
+  .rsv-tel{font-size:33px;gap:10px}
+  .rsv-steps{grid-template-columns:1fr;gap:12px}
+  .rsv-steps li{flex-direction:row;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .rsv-steps b{flex:0 0 auto;min-width:22px}
+  .rsv-steps em{flex:1 1 100%;margin-left:32px}
+  .rsv-btns .lnk{flex:1 1 100%;padding:0 18px;font-size:14px}
   /* 히어로: 조감도는 잘리지 않게 전체 폭으로, 텍스트는 그 아래 밝은 영역에 배치 */
   .sd-home{
     height:auto;min-height:100svh;display:flex;flex-direction:column;
-    padding-top:var(--hd);padding-bottom:calc(56px + env(safe-area-inset-bottom));
+    padding-top:var(--hd);padding-bottom:var(--mbar-h);
     background:#fff;
   }
   .hero-full{position:relative;inset:auto;order:1;flex:0 0 auto;width:100%;background:#eef2f6}
@@ -921,8 +1047,8 @@ input[type="date"].inp{color:#111}
 
 
   /* footer */
-  .foot-slide{align-items:flex-end;height:60vh;min-height:500px}
-  .foot-in{padding:0 20px 22px;font-size:12px}
+  .foot-slide{align-items:stretch;height:auto;min-height:0}
+  .foot-in{padding:0 20px calc(var(--mbar-h) + 26px);font-size:12px}
   .foot-brand{padding-bottom:12px}
   .foot-brand .tel{font-size:13px;margin-right:0}
   .foot-info{flex-direction:column;gap:10px;padding:12px 0;font-size:11.5px}
@@ -933,7 +1059,7 @@ input[type="date"].inp{color:#111}
   .rp-bar{height:58px;padding:0 16px}
   .rp-bar .rp-tel{font-size:13px}
   .rp-bar .rp-close{font-size:0;margin-left:12px}
-  .rp-in{padding:20px 16px 90px}
+  .rp-in{padding:20px 16px calc(90px + env(safe-area-inset-bottom))}
   .rp-copy h2{font-size:23px;margin-top:10px}
   .rp-copy .lead{font-size:12.5px}
   .rp-form{padding:18px}
@@ -1257,7 +1383,7 @@ html.sub-open #subApp{display:block}
   .sp-dl.c2 .r{grid-template-columns:1fr}
   .sp-eco{grid-template-columns:1fr}
   .sp-bars{grid-template-columns:1fr}
-  .sp-strip{flex-direction:column;align-items:flex-start}
+  .sp-strip{flex-direction:column;align-items:flex-start;padding-bottom:calc(26px + var(--mbar-h))}
   .sp-strip .btns{width:100%}
   .sp-strip a{flex:1;justify-content:center}
   .un-head .acts{width:100%}
@@ -1349,6 +1475,79 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
     </div>
   </section>
 
+  <!-- ===== 2. 더현대 광주 ===== -->
+  <section class="slide sd-hy" id="thehyundai" data-tone="light" data-name="THE HYUNDAI GWANGJU">
+    <div class="hy-bg"><img src="img/thehyundai.jpg" alt="더현대 광주가 들어서는 MXD 전경 (공식 조감도)"></div>
+    <div class="hy-veil" aria-hidden="true"></div>
+    <div class="hy-copy">
+      <p class="kicker"><i></i>THE HYUNDAI GWANGJU</p>
+      <h2>더현대 서울의 약 1.4배<b>광주 최초 복합쇼핑몰</b></h2>
+      <p class="hy-lead">쇼핑과 문화, 휴식이 한자리에 모입니다. 단지에서 걸어서 닿는 더현대 광주가 2029년 개장을 준비하고 있습니다.</p>
+      <ul class="hy-stats">
+        <li><span>대지면적</span><b>약 9,700<em>평</em></b></li>
+        <li><span>연면적</span><b>약 81,900<em>평</em></b></li>
+        <li><span>개장 예정</span><b>2029<em>년</em></b></li>
+      </ul>
+      <p class="hy-note">세계적인 건축가 헤르조그 &amp; 드뫼롱이 설계한 광주 최초의 복합쇼핑몰</p>
+      <div class="hy-btns">
+        <a class="lnk ghost" href="#/master/thehyundai">더현대 광주 자세히 보기
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <a class="lnk js-open-reserve" href="#reserve">방문예약</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. 커뮤니티 ===== -->
+  <section class="slide sd-cm" id="community" data-tone="light" data-name="COMMUNITY">
+    <div class="cm-wrap">
+      <div class="cm-head">
+        <p class="kicker"><i></i>COMMUNITY</p>
+        <h2>규모부터 시설까지<b>스케일이 다른 커뮤니티</b></h2>
+        <p class="cm-lead">지하 1층과 44층 스카이 커뮤니티에 광주 최대 규모의 주민공동시설이 들어섭니다.</p>
+      </div>
+      <ul class="cm-fac">
+        <li>다이닝라운지</li><li>피트니스 · GX</li><li>사우나</li><li>실내체육관</li>
+        <li>로비라운지</li><li>그린램프 라이브러리</li><li>실내수영장</li><li>어프로치타석</li>
+        <li>스카이라운지</li><li>게스트하우스</li>
+      </ul>
+      <div class="cm-imgs">
+        <figure><img src="img/pool.jpg" alt="실내 수영장 (공식 CG)"><figcaption>실내수영장</figcaption></figure>
+        <figure><img src="img/dining.jpg" alt="다이닝라운지 (공식 CG)"><figcaption>다이닝라운지</figcaption></figure>
+        <figure><img src="img/sky-lounge.jpg" alt="스카이라운지 (공식 CG)"><figcaption>스카이라운지</figcaption></figure>
+        <figure><img src="img/gym.jpg" alt="실내체육관 (공식 CG)"><figcaption>실내체육관</figcaption></figure>
+      </div>
+      <div class="cm-foot">
+        <a class="lnk ghost" href="#/complex/community">커뮤니티 자세히 보기
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. 단지배치도 ===== -->
+  <section class="slide sd-chart" id="siteplan" data-tone="light" data-name="SITE PLAN">
+    <div class="ch-wrap">
+      <div class="ch-copy">
+        <p class="kicker"><i></i>SITE PLAN</p>
+        <h2>12개동 3,216세대<b>자연을 중심으로 배치된 숲 단지</b></h2>
+        <p class="ch-lead">동 배치와 세대수를 한눈에 확인하고, 원하는 동·호를 먼저 선택하세요.</p>
+        <ul class="ch-types">
+          <li><span>84㎡</span><b>2,534</b></li>
+          <li><span>103㎡</span><b>453</b></li>
+          <li><span>112㎡</span><b>131</b></li>
+          <li><span>128㎡</span><b>92</b></li>
+          <li><span>PENT</span><b>6</b></li>
+        </ul>
+        <div class="ch-btns">
+          <a class="lnk ghost" href="#/complex/chart">단지배치도 · 동호배치표
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="lnk js-open-reserve" href="#reserve">방문예약</a>
+        </div>
+        <p class="ch-note">※ 동·호 배치표는 방문 상담 시 견본주택에서 확인하실 수 있습니다.</p>
+      </div>
+      <figure class="ch-fig"><img src="img/siteplan.jpg" alt="챔피언스시티 1차 단지배치도 (동·시설 표시)"></figure>
+    </div>
+  </section>
+
   <!-- ===== 2. UNIT PLAN ===== -->
   <section class="slide sd-unit" id="unit" data-tone="light" data-name="UNIT PLAN">
     <div class="up-wrap">
@@ -1397,125 +1596,34 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
     </div>
   </section>
 
-  <!-- ===== 3. LOCATION ===== -->
-  <section class="slide sd-loc" id="location" data-tone="light" data-name="LOCATION">
-    <div class="map-wrap">
-      <img class="loc-map" src="img/map_gwangju.jpg" alt="챔피언스시티 사업지와 광주 주요 거점을 표시한 공식 지역도">
-    </div>
-    <div class="loc-copy">
-      <div class="kicker"><i></i>LOCATION</div>
-      <div class="rule"></div>
-      <p class="sub">광주의 새 시대를 여는 새로운 랜드마크</p>
-      <h2>교통 · 상업 · 문화가 만나는<b>광주의 최중심</b></h2>
-      <a class="loc-go" href="#landmark">
-        <span>사업지 안내</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </a>
-    </div>
-  </section>
-
-  <!-- ===== 4. HIGH-END LIFE ===== -->
-  <section class="slide sd-life theme-dark" id="life" data-tone="red" data-name="HIGH-END LIFE">
-    <div class="patt" aria-hidden="true"></div>
-    <div class="vig" aria-hidden="true"></div>
-    <div class="life-in">
-      <div class="life-head">
-        <div class="kicker"><i></i>HIGH-END LIFE</div>
-        <div class="rule"></div>
-      </div>
-      <div class="life-lead">
-        <p class="a">사는 곳이 삶의 격이 되는</p>
-        <p class="b">광주에서 경험하지 못한 하이엔드 라이프</p>
-      </div>
-
-      <div class="life-list" id="lifeList">
-        <button type="button" class="lf" data-i="0">
-          <span class="lf-no">01</span>
-          <span class="lf-t">Landmark <b>Life</b></span>
-          <span class="lf-d">광주의 랜드마크가 될 초대형 복합도시</span>
-          <span class="lf-img"><img id="dupimg12" src="img/landmark-dusk.jpg" alt="해질녘 챔피언스시티 단지 전경 (공식 CG)"></span>
-        </button>
-        <button type="button" class="lf" data-i="1">
-          <span class="lf-no">02</span>
-          <span class="lf-t">Premium <b>Life</b></span>
-          <span class="lf-d">모두가 부러워할 프리미엄 주거 서비스</span>
-          <span class="lf-img"><img id="dupimg13" src="img/dining.jpg" alt="호텔식 다이닝 라운지 (공식 CG)"></span>
-        </button>
-        <button type="button" class="lf" data-i="2">
-          <span class="lf-no">03</span>
-          <span class="lf-t">Green <b>Life</b></span>
-          <span class="lf-d">도시 어디를 가더라도 힐링 스팟</span>
-          <span class="lf-img"><img src="img/garden.jpg" alt="조경과 어우러진 단지 전경 (공식 CG)"></span>
-        </button>
-        <button type="button" class="lf" data-i="3">
-          <span class="lf-no">04</span>
-          <span class="lf-t">Education <b>Life</b></span>
-          <span class="lf-d">걸어서 다양하게 누리는 에듀컬쳐 타운</span>
-          <span class="lf-img"><img id="dupimg14" src="img/bookcafe.jpg" alt="북 라운지 (공식 CG)"></span>
-        </button>
-        <button type="button" class="lf" data-i="4">
-          <span class="lf-no">05</span>
-          <span class="lf-t">Medical <b>Life</b></span>
-          <span class="lf-d">가까운 곳에서 만나는 헬스케어 라이프</span>
-          <span class="lf-img"><img src="img/lounge.jpg" alt="호텔식 라운지 (공식 CG)"></span>
-        </button>
-        <button type="button" class="lf" data-i="5">
-          <span class="lf-no">06</span>
-          <span class="lf-t">Resort <b>Life</b></span>
-          <span class="lf-d">규모부터 스케일까지 광주 최대 커뮤니티</span>
-          <span class="lf-img"><img src="img/pool.jpg" alt="실내 수영장 (공식 CG)"></span>
-        </button>
-      </div>
-
-      <div class="life-foot">
-        <p>※ 본 CG 및 이미지는 소비자의 이해를 돕기 위한 연출 이미지로 실제와 다를 수 있습니다.</p>
-        <div class="lf-nav">
-          <button type="button" id="lifePrev" aria-label="이전 라이프"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
-          <span id="lifeNo">01</span> / 06
-          <button type="button" id="lifeNext" aria-label="다음 라이프"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 5. LANDMARK ===== -->
-  <section class="slide sd-land theme-dark" id="landmark" data-tone="dark" data-name="LANDMARK">
-    <div class="land-bg"><img src="img/landmark-dusk.jpg" alt="해질녘 챔피언스시티 단지 전경 (공식 CG)"></div>
-    <div class="land-veil"></div>
-
-    <div class="hotspots" aria-hidden="true">
-      <div class="hs h1"><span class="pin"><b>1차</b>3,216세대</span><span class="stem"></span></div>
-      <div class="hs h2"><span class="pin"><b>2차</b>1,099세대</span><span class="stem"></span></div>
-      <div class="hs h3"><span class="pin">더현대 광주 (공사중)</span></div>
-      <div class="hs h4"><span class="pin">광주기아 챔피언스필드</span></div>
-      <div class="hs h5"><span class="pin">스카이 커뮤니티 44F</span></div>
-    </div>
-
-    <div class="land-center">
-      <div class="land-word"><span>L</span><span>A</span><span>N</span><span>D</span><span>M</span><span>A</span><span>R</span><span>K</span></div>
-      <div class="land-rule"></div>
-      <p class="land-def">광주를 대표하는 새로운 랜드마크</p>
-      <ul class="land-stats">
-        <li><p class="k">최고</p><p class="v"><span data-count="49">0</span><em>층</em></p></li>
-        <li><p class="k">최대</p><p class="v"><span data-count="3216">0</span><em>세대 (1차)</em></p></li>
-        <li><p class="k">규모</p><p class="v"><span data-count="12">0</span><em>개동</em></p></li>
+  <!-- ===== 6. 방문예약 ===== -->
+  <section class="slide sd-rsv" id="reserve" data-tone="dark" data-name="VISIT RESERVATION">
+    <div class="rsv-wrap">
+      <div class="rsv-main">
+      <p class="kicker"><i></i>VISIT RESERVATION</p>
+      <h2>방문예약</h2>
+      <p class="rsv-lead">방문 상담을 예약으로 편하게 준비했습니다. 아래 정보를 남겨 주시면 담당자가 확인 후 순차적으로 연락드립니다.</p>
+      <a class="rsv-tel" href="tel:1800-6589"><span>대표문의</span>1800-6589</a>
+      <ul class="rsv-steps">
+        <li><b>01</b><span>예약 신청</span><em>온라인 또는 전화로 편하게 신청</em></li>
+        <li><b>02</b><span>일정 확인</span><em>담당자가 방문 일정을 안내</em></li>
+        <li><b>03</b><span>현장 방문</span><em>모델하우스 1:1 내부 관람</em></li>
       </ul>
-    </div>
-
-    <div class="land-spec">
-      <dl>
-        <dt>사업규모</dt><dd>지하 3층~지상 49층 · 12개동</dd>
-        <dt>세대수</dt><dd>총 4,315세대 중 1차 3,216세대</dd>
-        <dt>전용면적</dt><dd>84 · 103 · 112 · 128㎡ · PENT</dd>
-        <dt>입주예정</dt><dd>2030년 11월 예정</dd>
-        <dt>현장</dt><dd>광주광역시 북구 서림로 60</dd>
-      </dl>
-    </div>
-
-    <div class="land-terms">
-      <p>※ 본 CG 및 이미지는 소비자의 이해를 돕기 위한 연출 이미지로 실제와 다를 수 있습니다.</p>
-      <p>※ 사업지 외의 기타 획지와 연결된 시설 등은 계획안이 변경되거나 설치되지 않을 수 있습니다.</p>
-      <p>※ 표기된 수치 및 개발 계획은 사업 추진 및 관계기관의 사정에 따라 변경될 수 있습니다.</p>
+      <p class="rsv-badge"><i></i>선착순 동·호 지정 계약 · 계약조건 안심보장제</p>
+      <div class="rsv-btns">
+        <a class="lnk js-open-reserve" href="#reserve">방문예약 신청</a>
+        <a class="lnk ghost" href="tel:1800-6589">전화 상담 1800-6589</a>
+      </div>
+      <p class="rsv-note">※ 방문 희망일과 희망 시간대는 선택 항목입니다. 일정이 정해지지 않으셨어도 편하게 신청해 주세요.</p>
+      </div>
+      <aside class="rsv-side">
+        <p class="side-ttl">VISIT INFO</p>
+        <dl>
+          <div><dt>현장</dt><dd>광주광역시 북구 서림로 60</dd></div>
+          <div><dt>대표문의</dt><dd><a href="tel:1800-6589">1800-6589</a></dd></div>
+          <div><dt>예약 후</dt><dd>담당자가 확인 후 방문 일정을 안내드립니다</dd></div>
+        </dl>
+      </aside>
     </div>
   </section>
 
@@ -2686,12 +2794,12 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
           <div class="sub"><a href="#/master/mxd">복합용도개발(MXD)</a><a href="#/master/thehyundai">더현대 광주</a></div>
         </li>
         <li>
-          <a href="#/plan/84">평면안내</a>
-          <div class="sub"><a href="#/plan/84">84㎡</a><a href="#/plan/103">103㎡</a><a href="#/plan/112">112㎡</a><a href="#/plan/128">128㎡</a><a href="#/plan/pent">PENTHOUSE</a></div>
-        </li>
-        <li>
           <a href="#/complex/design">단지안내</a>
           <div class="sub"><a href="#/complex/design">단지설계</a><a href="#/complex/chart">단지배치도</a><a href="#/complex/community">커뮤니티</a><a href="#/complex/system">시스템</a><a href="#/complex/homeniq">홈닉</a></div>
+        </li>
+        <li>
+          <a href="#/plan/84">평면안내</a>
+          <div class="sub"><a href="#/plan/84">84㎡</a><a href="#/plan/103">103㎡</a><a href="#/plan/112">112㎡</a><a href="#/plan/128">128㎡</a><a href="#/plan/pent">PENTHOUSE</a></div>
         </li>
       </ul>
     </nav>
@@ -2716,19 +2824,19 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
       <li><a href="#/master/mxd">복합용도개발(MXD)</a></li>
       <li><a href="#/master/thehyundai">더현대 광주</a></li>
     </ul></div>
-    <div><h3>UNIT</h3><ul>
-      <li><a href="#/plan/84">84㎡</a></li>
-      <li><a href="#/plan/103">103㎡</a></li>
-      <li><a href="#/plan/112">112㎡</a></li>
-      <li><a href="#/plan/128">128㎡</a></li>
-      <li><a href="#/plan/pent">PENTHOUSE</a></li>
-    </ul></div>
     <div><h3>COMPLEX</h3><ul>
       <li><a href="#/complex/design">단지설계</a></li>
       <li><a href="#/complex/chart">단지배치도</a></li>
       <li><a href="#/complex/community">커뮤니티</a></li>
       <li><a href="#/complex/system">시스템</a></li>
       <li><a href="#/complex/homeniq">홈닉</a></li>
+    </ul></div>
+    <div><h3>UNIT</h3><ul>
+      <li><a href="#/plan/84">84㎡</a></li>
+      <li><a href="#/plan/103">103㎡</a></li>
+      <li><a href="#/plan/112">112㎡</a></li>
+      <li><a href="#/plan/128">128㎡</a></li>
+      <li><a href="#/plan/pent">PENTHOUSE</a></li>
     </ul></div>
     <div><h3>CONTACT</h3><ul>
       <li><a href="tel:1800-6589">전화 상담 1800-6589</a></li>
@@ -2993,7 +3101,6 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
     setTone(slides[i]);
     var navIdx = Math.min(i, dots.length - 1);
     dots.forEach(function (d, k) { d.classList.toggle("on", k === navIdx); });
-    if (i === 4 && window.__ccCount) window.__ccCount();
   }
 
   fp.addEventListener("scroll", function () {
@@ -3020,37 +3127,6 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
     else if (e.key === "Home") { e.preventDefault(); goTo(0); }
     else if (e.key === "End") { e.preventDefault(); goTo(slides.length - 1); }
   });
-
-  /* ---------- HIGH-END LIFE 리스트 ---------- */
-  var lifeItems = Array.prototype.slice.call(document.querySelectorAll("#lifeList .lf"));
-  var lifeNo = document.getElementById("lifeNo");
-  var lIdx = 0, lTimer = null;
-
-  function lifeGo(i) {
-    lIdx = (i + lifeItems.length) % lifeItems.length;
-    lifeItems.forEach(function (el, k) {
-      el.classList.toggle("on", k === lIdx);
-      el.classList.toggle("dim", Math.abs(k - lIdx) > 1);
-    });
-    if (lifeNo) lifeNo.textContent = "0" + (lIdx + 1);
-  }
-  lifeItems.forEach(function (el, k) {
-    el.addEventListener("click", function () { lifeGo(k); restartLife(); });
-  });
-  var lp = document.getElementById("lifePrev"), ln = document.getElementById("lifeNext");
-  if (lp) lp.addEventListener("click", function () { lifeGo(lIdx - 1); restartLife(); });
-  if (ln) ln.addEventListener("click", function () { lifeGo(lIdx + 1); restartLife(); });
-
-  function restartLife() {
-    if (lTimer) clearInterval(lTimer);
-    if (reduce) return;
-    lTimer = setInterval(function () {
-      if (cur !== 3 || document.hidden) return;
-      lifeGo(lIdx + 1);
-    }, 5200);
-  }
-  lifeGo(2);   /* 시작은 03 GREEN LIFE (원본과 동일한 위치감) */
-  restartLife();
 
   /* ---------- 방문예약 페이지 ---------- */
   var rp = document.getElementById("reservePage");
