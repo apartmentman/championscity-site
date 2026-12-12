@@ -380,6 +380,17 @@ html[data-tone="red"] .sn-dot em{color:#fff}
 }
 .hero-cta:hover{background:var(--red-d);transform:translateY(-2px);box-shadow:0 16px 30px rgba(180,40,0,.3)}
 .hero-cta svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;margin-left:8px}
+/* CTA 아래 부담 없는 안내 한 줄 */
+.hero-note{
+  margin-top:clamp(12px,1.8vh,20px);
+  display:inline-block;max-width:min(94%,660px);
+  padding:9px clamp(15px,1.6vw,20px);border-radius:999px;
+  background:rgba(255,255,255,.82);border:1px solid rgba(17,17,17,.07);
+  box-shadow:0 2px 12px rgba(20,30,45,.06);
+  font-size:clamp(11.5px,.95vw,14px);color:#49515f;letter-spacing:-.012em;line-height:1.6;
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+}
+.hero-note em{font-style:normal;color:var(--red);font-weight:600}
 
 /* ---------- 5. UNIT PLAN ---------- */
 .sd-unit{background:#f8fafc}
@@ -669,6 +680,16 @@ html[data-tone="red"] .sn-dot em{color:#fff}
 .rp-form h3{font-size:19px;color:#111;font-weight:700}
 .rp-form .sub{font-size:12px;color:#999;margin-top:6px}
 .rp-form .sub i{color:var(--red)}
+/* 예약 폼 위 전환 안내 카드 */
+.rp-aid{
+  margin-top:24px;padding:20px clamp(16px,2vw,24px) 18px;
+  background:var(--cream);border:1px solid #e9e5dd;border-left:3px solid var(--red);
+}
+.rp-aid .aid-ttl{font-size:14px;font-weight:700;color:#111;letter-spacing:-.015em;line-height:1.5}
+.rp-aid ul{margin-top:13px;display:grid;gap:8px}
+.rp-aid li{position:relative;padding-left:17px;font-size:12.8px;line-height:1.6;color:#3a3f47;letter-spacing:-.01em}
+.rp-aid li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border:1.5px solid var(--red);border-radius:50%}
+.rp-aid .aid-note{margin-top:15px;padding-top:13px;border-top:1px dashed #ddd7c9;font-size:12.5px;line-height:1.85;color:#5c5346}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px 26px;margin-top:28px}
 .fld.full{grid-column:1/-1}
 .fld > label{display:block;font-size:12.5px;color:#333;margin-bottom:8px;letter-spacing:.01em}
@@ -822,6 +843,7 @@ input[type="date"].inp{color:#111}
   .hero-sub .dot{margin:0 4px;color:#8a93a1}
   .hero-sub br{display:none}
   .hero-cta{margin-top:14px;height:44px;padding:0 26px;font-size:13px}
+  .hero-note{margin-top:12px;max-width:100%;padding:8px 14px;font-size:11.5px;line-height:1.65}
   .hero-sky{background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.96) 16%,rgba(255,255,255,.86) 28%,rgba(255,255,255,.62) 38%,rgba(255,255,255,.28) 47%,rgba(255,255,255,0) 56%)}
   .hero-full > img{object-position:52% 60%}
 
@@ -916,6 +938,10 @@ input[type="date"].inp{color:#111}
   .rp-copy h2{font-size:23px;margin-top:10px}
   .rp-copy .lead{font-size:12.5px}
   .rp-form{padding:18px}
+  .rp-aid{margin-top:18px;padding:16px 15px 15px}
+  .rp-aid .aid-ttl{font-size:13.5px}
+  .rp-aid li{font-size:12.3px}
+  .rp-aid .aid-note{font-size:12px;line-height:1.75}
   .fgrid{grid-template-columns:1fr;gap:18px}
   .chips{gap:6px}
   .chip span{min-width:62px;height:36px;font-size:12px;padding:0 10px}
@@ -1318,6 +1344,7 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
       <h1 class="hero-title">광주 챔피언스시티</h1>
       <p class="hero-sub">선착순 동·호 지정 계약 진행중<span class="dot">·</span>계약조건 안심보장제</p>
       <a class="hero-cta js-open-reserve" href="#reserve">내부관람 신청</a>
+      <p class="hero-note">분양가 · 잔여 동호수 · 계약조건 안심보장제 혜택을 <em>방문예약</em> 또는 <em>문자 안내</em>로 편하게 받아 보실 수 있습니다.</p>
     </div>
   </section>
 
@@ -2780,7 +2807,17 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
 
     <div class="rp-form">
       <h3>방문예약 신청</h3>
-      <p class="sub">필수 항목을 입력해 주세요. <i>*</i></p>
+      <p class="sub">성함과 연락처를 남겨 주시면 접수됩니다. <i>*</i></p>
+
+      <div class="rp-aid">
+        <p class="aid-ttl">방문 전에 미리 받아 보실 수 있는 안내</p>
+        <ul>
+          <li>타입별 분양가 · 잔여 동호수 안내</li>
+          <li>계약조건 안심보장제 상세 안내</li>
+          <li>모델하우스 1:1 관람 일정 조율</li>
+        </ul>
+        <p class="aid-note">방문 일정이 아직 정해지지 않으셨다면 연락처만 남겨 두셔도 됩니다. 분양가와 잔여 동호수 자료를 문자로 먼저 안내해 드립니다.</p>
+      </div>
 
       <form id="reservationForm" novalidate autocomplete="off" onsubmit="return false">
         <div class="fgrid">
@@ -2793,20 +2830,20 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
           <div class="fld">
             <label for="rPhone">연락처 <span class="req">*</span></label>
             <input class="inp" id="rPhone" name="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" required>
-            <p class="err" data-err="phone">연락처(010-0000-0000)를 정확히 입력해 주세요.</p>
+            <p class="err" data-err="phone">연락처를 010-0000-0000 형식으로 입력해 주세요.</p>
           </div>
 
           <div class="fld">
-            <label for="rDate">방문 희망일 <span class="req">*</span></label>
-            <input class="inp" id="rDate" name="visitDate" type="date" required>
+            <label for="rDate">방문 희망일 <span class="opt">(선택)</span></label>
+            <input class="inp" id="rDate" name="visitDate" type="date">
             <p class="date-echo" id="dateEcho" aria-live="polite"></p>
-            <p class="err" data-err="date">오늘 이후의 방문 희망일을 선택해 주세요.</p>
+            <p class="err" data-err="date">오늘 이후 날짜를 선택해 주세요.</p>
           </div>
 
           <div class="fld">
-            <label for="rTime">희망 시간대 <span class="req">*</span></label>
-            <select class="inp" id="rTime" name="timeSlot" required>
-              <option value="">선택해 주세요</option>
+            <label for="rTime">희망 시간대 <span class="opt">(선택)</span></label>
+            <select class="inp" id="rTime" name="timeSlot">
+              <option value="">선택 안 함 (일정 미정)</option>
               <option value="10:00">10:00</option>
               <option value="10:30">10:30</option>
               <option value="11:00">11:00</option>
@@ -3327,8 +3364,8 @@ function validate() {
   if (!(digits.length >= 9 && digits.length <= 11 && digits.startsWith("0"))) { setErr("phone"); firstBad = firstBad || fPhone; } else clearErr("phone");
 
   const today = todayISO();
-  if (!fDate.value || fDate.value < today) { setErr("date"); firstBad = firstBad || fDate; } else clearErr("date");
-  if (!fTime.value) { setErr("time"); firstBad = firstBad || fTime; } else clearErr("time");
+  if (fDate.value && fDate.value < today) { setErr("date"); firstBad = firstBad || fDate; } else clearErr("date");
+  clearErr("time");
   if (!fConsent.checked) { setErr("consent"); firstBad = firstBad || fConsent; } else clearErr("consent");
 
   if (firstBad) {
@@ -3425,8 +3462,8 @@ form.addEventListener("submit", async (e) => {
   const rows = [
     ["성함", data.name],
     ["연락처", data.phone],
-    ["방문 희망일", prettyDate(data.visitDate)],
-    ["희망 시간대", data.timeSlot],
+    ["방문 희망일", data.visitDate ? prettyDate(data.visitDate) : "일정 미정"],
+    ["희망 시간대", data.timeSlot || "일정 미정"],
     ["관심 평형", data.unitType]
   ];
 
@@ -3441,7 +3478,7 @@ form.addEventListener("submit", async (e) => {
           ? { "Content-Type": "text/plain;charset=utf-8" }
           : { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(isFormSubmit
-          ? { _subject: "챔피언스시티 방문예약 · " + data.name + " · " + data.visitDate, ...data }
+          ? { _subject: "챔피언스시티 방문예약 · " + data.name + " · " + (data.visitDate || "일정 미정"), ...data }
           : data)
       });
       if (!res.ok && res.type !== "opaque") throw new Error("HTTP " + res.status);
