@@ -5,7 +5,7 @@
 <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>챔피언스시티 분양 안내 | 대표문의 1800-6589</title>
-<meta name="description" content="광주 챔피언스시티 분양 안내 · 선착순 동·호 지정 계약 12월 12일(토) 오픈, 84~128㎡ 타입별 평면·방문예약 1800-6589">
+<meta name="description" content="광주 챔피언스시티 분양 안내 · 선착순 동·호 지정 계약 진행 중, 84~128㎡ 타입별 평면·내부관람 신청 1800-6589">
 <link rel="canonical" href="https://xn--9t4b2d84gm5j2ziyqd.site/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#111111">
@@ -65,7 +65,7 @@
       "@id": "https://xn--9t4b2d84gm5j2ziyqd.site/#webpage",
       "url": "https://xn--9t4b2d84gm5j2ziyqd.site/",
       "name": "챔피언스시티 분양 안내 | 대표문의 1800-6589",
-      "description": "광주 챔피언스시티 분양 안내 · 선착순 동·호 지정 계약 12월 12일(토) 오픈, 84~128㎡ 타입별 평면·방문예약 1800-6589",
+      "description": "광주 챔피언스시티 분양 안내 · 선착순 동·호 지정 계약 진행 중, 84~128㎡ 타입별 평면·내부관람 신청 1800-6589",
       "inLanguage": "ko-KR",
       "about": { "@id": "https://xn--9t4b2d84gm5j2ziyqd.site/#complex" },
       "primaryImageOfPage": {
@@ -381,6 +381,13 @@ html[data-tone="red"] .sn-dot em{color:#fff}
 }
 .hero-cta:hover{background:var(--red-d);transform:translateY(-2px);box-shadow:0 16px 30px rgba(180,40,0,.3)}
 .hero-cta svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;margin-left:8px}
+.hero-benefit{
+  margin-top:12px;display:inline-block;max-width:min(92vw,560px);
+  padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.9);
+  border:1px solid rgba(180,40,0,.16);box-shadow:0 2px 10px rgba(20,30,45,.05);
+  font-size:clamp(11px,.95vw,13px);font-weight:500;letter-spacing:-.01em;line-height:1.5;color:#3d4552;
+}
+.hero-benefit b{color:var(--red);font-weight:700}
 
 /* ---------- 5. UNIT PLAN ---------- */
 .sd-unit{background:#f8fafc}
@@ -757,8 +764,18 @@ html[data-tone="red"] .sn-dot em{color:#fff}
 .rp-call b{font-family:"Jost",sans-serif;font-size:21px;color:#111;letter-spacing:.03em}
 .rp-form{background:#fff;padding:clamp(22px,3vw,44px);border:1px solid var(--line)}
 .rp-form h3{font-size:19px;color:#111;font-weight:700}
-.rp-form .sub{font-size:12px;color:#999;margin-top:6px}
+.rp-form .sub{font-size:12.5px;color:#7d7d7d;margin-top:8px;line-height:1.8;letter-spacing:-.01em}
 .rp-form .sub i{color:var(--red)}
+.rp-form h3{font-size:clamp(18px,1.7vw,22px);line-height:1.4;letter-spacing:-.03em}
+.rp-perks{margin-top:18px;display:grid;gap:8px;padding:15px 16px;border:1px solid #f0e3de;background:#fdf7f4}
+.rp-perks li{position:relative;padding-left:21px;font-size:12.6px;line-height:1.6;color:#4b4038;letter-spacing:-.01em}
+.rp-perks li::before{content:"";position:absolute;left:1px;top:6px;width:10px;height:6px;border-left:1.7px solid var(--red);border-bottom:1.7px solid var(--red);transform:rotate(-45deg)}
+.rp-type{margin-top:18px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:10px 12px;border:1px solid rgba(180,40,0,.22);background:#fdf5f3;font-size:12.3px;line-height:1.55;color:#7a3b28;letter-spacing:-.01em}
+.rp-type[hidden]{display:none}
+.rp-type b{color:var(--red);font-weight:600}
+.rp-type button{margin-left:auto;font-size:11.5px;color:#8a8178;text-decoration:underline}
+.consent-line{margin-top:18px;font-size:11.6px;color:#969696;line-height:1.7;letter-spacing:-.01em;text-align:center}
+.consent-line button{font-size:11.6px;color:#6a6a6a;text-decoration:underline}
 /* 예약 폼 위 전환 안내 카드 */
 .rp-aid{
   margin-top:24px;padding:20px clamp(16px,2vw,24px) 18px;
@@ -878,7 +895,9 @@ input[type="date"].inp{color:#111}
   :root{--hd:64px}
   .gnb{display:none}
   .hd-rig{margin-left:auto}
-  .rp-in{grid-template-columns:1fr;gap:34px}
+  .rp-in{grid-template-columns:1fr;gap:26px}
+  .rp-copy{order:2}
+  .rp-form{order:1}
   .rp-copy .promo{display:none}
   .lf .lf-click{display:none}
 }
@@ -971,6 +990,7 @@ input[type="date"].inp{color:#111}
   .hero-sub .dot{margin:0 5px;color:#8a93a1}
   .hero-sub br{display:none}
   .hero-cta{margin-top:20px;height:48px;padding:0 32px;font-size:14px}
+  .hero-benefit{margin-top:11px;font-size:11.5px;padding:6px 12px}
 
   /* unit */
   .sd-unit{height:auto;min-height:100svh;display:block}
@@ -1063,6 +1083,11 @@ input[type="date"].inp{color:#111}
   .rp-copy h2{font-size:23px;margin-top:10px}
   .rp-copy .lead{font-size:12.5px}
   .rp-form{padding:18px}
+  .rp-form h3{font-size:17px;line-height:1.42}
+  .rp-form .sub{font-size:11.8px;margin-top:7px;line-height:1.7}
+  .rp-perks{margin-top:13px;padding:12px 13px;gap:6px}
+  .rp-perks li{font-size:11.5px;padding-left:19px}
+  .rp-type{font-size:11.8px;padding:9px 10px}
   .rp-aid{margin-top:18px;padding:16px 15px 15px}
   .rp-aid .aid-ttl{font-size:13.5px}
   .rp-aid li{font-size:12.3px}
@@ -1076,6 +1101,7 @@ input[type="date"].inp{color:#111}
   .hero-logo{height:28px;margin-top:12px}
   .hero-sub{font-size:11.5px;margin-top:8px}
   .hero-cta{margin-top:14px;height:44px;padding:0 26px;font-size:13px}
+  .hero-benefit{margin-top:9px;font-size:10.8px;padding:5px 10px}
   .up-tab b{font-size:12px}
   .up-tab span{font-size:8.5px}
   .up-sub{height:28px;padding:0 9px;font-size:10.5px}
@@ -1472,6 +1498,7 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
       <h1 class="hero-title">광주 챔피언스시티</h1>
       <p class="hero-sub">선착순 동·호 지정 계약 진행중<span class="dot">·</span>계약조건 안심보장제</p>
       <a class="hero-cta js-open-reserve" href="#reserve">내부관람 신청</a>
+      <p class="hero-benefit"><b>이름·연락처만</b> 남기면 전 타입 분양가표 · 로얄층 잔여 현황 즉시 안내</p>
     </div>
   </section>
 
@@ -1601,20 +1628,20 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
     <div class="rsv-wrap">
       <div class="rsv-main">
       <p class="kicker"><i></i>VISIT RESERVATION</p>
-      <h2>방문예약</h2>
-      <p class="rsv-lead">방문 상담을 예약으로 편하게 준비했습니다. 아래 정보를 남겨 주시면 담당자가 확인 후 순차적으로 연락드립니다.</p>
+      <h2>내부관람 · 분양가표 신청</h2>
+      <p class="rsv-lead">이름과 연락처만 남겨 주세요. 타입별 분양가·확장비 총정리표와 로얄동·로얄층 잔여 현황을 문자로 바로 보내드립니다.</p>
       <a class="rsv-tel" href="tel:1800-6589"><span>대표문의</span>1800-6589</a>
       <ul class="rsv-steps">
-        <li><b>01</b><span>예약 신청</span><em>온라인 또는 전화로 편하게 신청</em></li>
-        <li><b>02</b><span>일정 확인</span><em>담당자가 방문 일정을 안내</em></li>
-        <li><b>03</b><span>현장 방문</span><em>모델하우스 1:1 내부 관람</em></li>
+        <li><b>01</b><span>10초 신청</span><em>성함·연락처 두 칸이면 끝</em></li>
+        <li><b>02</b><span>자료 안내</span><em>분양가표·잔여 현황 문자 발송</em></li>
+        <li><b>03</b><span>내부관람</span><em>원하는 날짜로 모델하우스 1:1 관람</em></li>
       </ul>
       <p class="rsv-badge"><i></i>선착순 동·호 지정 계약 · 계약조건 안심보장제</p>
       <div class="rsv-btns">
-        <a class="lnk js-open-reserve" href="#reserve">방문예약 신청</a>
+        <a class="lnk js-open-reserve" href="#reserve">분양가표 · 내부관람 신청</a>
         <a class="lnk ghost" href="tel:1800-6589">전화 상담 1800-6589</a>
       </div>
-      <p class="rsv-note">※ 방문 희망일과 희망 시간대는 선택 항목입니다. 일정이 정해지지 않으셨어도 편하게 신청해 주세요.</p>
+      <p class="rsv-note">※ 방문 일정이 정해지지 않으셨어도 괜찮습니다. 이름·연락처만 남기시면 담당자가 일정을 맞춰 안내드립니다.</p>
       </div>
       <aside class="rsv-side">
         <p class="side-ttl">VISIT INFO</p>
@@ -2899,10 +2926,10 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
   <div class="rp-in">
     <div class="rp-copy">
       <div class="kicker"><i></i>VISIT RESERVATION</div>
-      <h2 id="rpTitle">방문예약</h2>
-      <p class="lead">방문 상담을 예약으로 편하게 준비했습니다. 아래 정보를 남겨주시면 담당자가 확인 후 순차적으로 연락드립니다.</p>
+      <h2 id="rpTitle">내부관람 신청</h2>
+      <p class="lead">이름과 연락처만 남겨 주세요. 타입별 분양가표와 로얄동·로얄층 잔여 현황을 보내드리고, 원하시는 날짜로 내부관람 일정을 잡아드립니다.</p>
       <ul class="promo">
-        <li>선착순 동·호 지정 계약 12월 12일(토) 오픈</li>
+        <li>선착순 동·호 지정 계약 진행 중</li>
         <li>계약조건 안심보장제 적용</li>
         <li>총 4,315세대 중 1차 3,216세대 · 지하 3층~지상 49층 12개동</li>
         <li>전용 84·103·112·128㎡ 및 PENTHOUSE · 입주 2030년 11월 예정</li>
@@ -2915,20 +2942,22 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
     </div>
 
     <div class="rp-form">
-      <h3>방문예약 신청</h3>
-      <p class="sub">필수 항목을 입력해 주세요. <i>*</i></p>
+      <h3>전 타입 분양가표 · 로얄층 잔여세대 즉시 안내</h3>
+      <p class="sub">이름·연락처만 남기시면 타입별 분양가·확장비 총정리표와 로얄동·로얄층 잔여 현황을 카톡·문자로 바로 보내드립니다.</p>
 
-      <div class="rp-aid">
-        <p class="aid-ttl">예약 후 모델하우스 방문 시 안내 사항</p>
-        <ul>
-          <li>타입별 분양가 상세 안내</li>
-          <li>계약조건 안심보장제 안내</li>
-          <li>모델하우스 1:1 내부 관람 및 상담</li>
-        </ul>
-        <p class="aid-note">방문예약을 남겨 주시면 담당자가 확인 후 방문 일정에 맞춰 자세히 안내해 드립니다.</p>
-      </div>
+      <ul class="rp-perks">
+        <li>타입별 분양가 · 확장비 총정리표 즉시 발송</li>
+        <li>로얄동 · 로얄층 잔여세대 현황 안내</li>
+        <li>내부관람 일정 조율 · 일정이 미정이어도 신청 가능</li>
+      </ul>
 
       <form id="reservationForm" novalidate autocomplete="off" onsubmit="return false">
+        <input type="hidden" id="rUnit" name="unitType" value="미정">
+        <p class="rp-type" id="rTypeNote" hidden>
+          평면도에서 고른 <b id="rTypeName">84A</b> 타입 문의로 접수됩니다.
+          <button type="button" id="rTypeClear">타입 해제</button>
+        </p>
+
         <div class="fgrid">
           <div class="fld">
             <label for="rName">성함 <span class="req">*</span></label>
@@ -2941,85 +2970,27 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
             <input class="inp" id="rPhone" name="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" required>
             <p class="err" data-err="phone">연락처를 010-0000-0000 형식으로 입력해 주세요.</p>
           </div>
-
-          <div class="fld">
-            <label for="rDate">방문 희망일 <span class="opt">(선택)</span></label>
-            <input class="inp" id="rDate" name="visitDate" type="date">
-            <p class="date-echo" id="dateEcho" aria-live="polite"></p>
-            <p class="err" data-err="date">오늘 이후의 방문 희망일을 선택해 주세요.</p>
-          </div>
-
-          <div class="fld">
-            <label for="rTime">희망 시간대 <span class="opt">(선택)</span></label>
-            <select class="inp" id="rTime" name="timeSlot">
-              <option value="">선택 안 함 (일정 미정)</option>
-              <option value="10:00">10:00</option>
-              <option value="10:30">10:30</option>
-              <option value="11:00">11:00</option>
-              <option value="11:30">11:30</option>
-              <option value="12:00">12:00</option>
-              <option value="12:30">12:30</option>
-              <option value="13:00">13:00</option>
-              <option value="13:30">13:30</option>
-              <option value="14:00">14:00</option>
-              <option value="14:30">14:30</option>
-              <option value="15:00">15:00</option>
-              <option value="15:30">15:30</option>
-              <option value="16:00">16:00</option>
-              <option value="16:30">16:30</option>
-              <option value="17:00">17:00</option>
-              <option value="17:30">17:30</option>
-              <option value="18:00">18:00</option>
-              <option value="18:00 이후 (사전 협의)">18:00 이후 (사전 협의)</option>
-              <option value="전화로 협의">전화로 협의</option>
-            </select>
-            <p class="err" data-err="time">희망 시간대를 선택해 주세요.</p>
-          </div>
-
-          <div class="fld full">
-            <label>관심 평형 <span class="opt">(선택)</span></label>
-            <div class="chips" role="radiogroup" aria-label="관심 평형 선택">
-              <label class="chip"><input type="radio" name="unitType" value="84㎡"><span>84㎡</span></label>
-              <label class="chip"><input type="radio" name="unitType" value="103㎡"><span>103㎡</span></label>
-              <label class="chip"><input type="radio" name="unitType" value="112㎡"><span>112㎡</span></label>
-              <label class="chip"><input type="radio" name="unitType" value="128㎡"><span>128㎡</span></label>
-              <label class="chip"><input type="radio" name="unitType" value="PENT"><span>PENT</span></label>
-              <label class="chip"><input type="radio" name="unitType" value="미정"><span>미정</span></label>
-            </div>
-          </div>
-
-          <div class="fld full">
-            <label for="rMsg">문의사항 <span class="opt">(선택)</span></label>
-            <textarea class="inp" id="rMsg" name="message" maxlength="500" placeholder="궁금하신 점이나 방문 인원을 적어주시면 상담에 도움이 됩니다."></textarea>
-          </div>
-
-          <div class="fld full">
-            <div class="consent" id="consentBox">
-              <div class="consent-head">
-                <input type="checkbox" id="rConsent" name="consent" required>
-                <label for="rConsent"><b>[필수]</b> 개인정보 수집·이용에 동의합니다.</label>
-                <button type="button" class="consent-more" id="consentMore" aria-expanded="false" aria-controls="consentBody">내용 보기</button>
-              </div>
-              <dl class="consent-body" id="consentBody">
-                <dt>수집·이용 항목</dt>
-                <dd>성함, 연락처, 희망 방문일시, 관심 평형, 문의사항</dd>
-                <dt>수집·이용 목적</dt>
-                <dd>방문예약 접수 및 분양 상담 안내, 예약 확인 연락</dd>
-                <dt>보유·이용 기간</dt>
-                <dd>상담 종료 후 6개월 이내 파기 (관계 법령에 별도 보존 기간이 있는 경우 해당 기간)</dd>
-                <dt>동의 거부 권리</dt>
-                <dd>동의를 거부하실 수 있으며, 이 경우 방문예약 접수가 제한됩니다.</dd>
-              </dl>
-            </div>
-            <p class="err" data-err="consent">개인정보 수집·이용에 동의해 주세요.</p>
-          </div>
         </div>
 
         <button class="submit" type="submit" id="submitBtn">
           <span class="sp" aria-hidden="true"></span>
-          <span>방문예약 신청하기</span>
+          <span>분양가표 · 내부관람 신청하기</span>
         </button>
         <p class="form-foot">신청 후 담당자가 확인하여 연락드립니다. 급하신 경우 <a href="tel:1800-6589">1800-6589</a></p>
+
+        <p class="consent-line">
+          신청하기를 누르면 <button type="button" id="consentMore" aria-expanded="false" aria-controls="consentBody">개인정보 수집·이용</button>에 동의한 것으로 봅니다.
+        </p>
+        <dl class="consent-body" id="consentBody">
+          <dt>수집·이용 항목</dt>
+          <dd>성함, 연락처(휴대폰 번호), 문의 타입(선택)</dd>
+          <dt>수집·이용 목적</dt>
+          <dd>타입별 분양가표·잔여세대 현황 발송, 내부관람 예약 접수 및 상담 안내</dd>
+          <dt>보유·이용 기간</dt>
+          <dd>상담 종료 후 6개월 이내 파기 (관계 법령에 별도 보존 기간이 있는 경우 해당 기간)</dd>
+          <dt>동의 거부 권리</dt>
+          <dd>동의를 거부하실 수 있으며, 이 경우 분양가표·예약 안내가 제한됩니다.</dd>
+        </dl>
       </form>
     </div>
   </div>
@@ -3034,9 +3005,9 @@ html.mnav-open #hdr .logo .lgo-wh{display:block}
     <div class="m-ico" id="mIco">
       <svg viewBox="0 0 32 32"><path d="M7 17l6 6L25 9"/></svg>
     </div>
-    <h2 class="m-title" id="mTitle">방문예약이 접수되었습니다</h2>
+    <h2 class="m-title" id="mTitle">신청이 접수되었습니다</h2>
     <p class="m-no" id="mNo"></p>
-    <p class="m-body" id="mBody">담당자가 확인 후 순차적으로 연락드립니다.</p>
+    <p class="m-body" id="mBody">분양가표·잔여 현황을 문자로 보내드린 뒤 담당자가 연락드립니다.</p>
     <dl class="m-sum" id="mSum"></dl>
     <div class="m-btns">
       <a class="m-primary" href="tel:1800-6589">
@@ -3358,19 +3329,33 @@ if (counters.length && "IntersectionObserver" in window && !matchMedia("(prefers
   counters.forEach(c => co.observe(c));
 }
 
-/* ---------- 예약 폼 ---------- */
+/* ---------- 예약 폼 (이름·연락처 2칸) ---------- */
 const form = $("#reservationForm");
 const fName = $("#rName");
 const fPhone = $("#rPhone");
-const fDate = $("#rDate");
-const fTime = $("#rTime");
-const fMsg = $("#rMsg");
-const fConsent = $("#rConsent");
-const consentBox = $("#consentBox");
+const fUnit = $("#rUnit");
+const fTypeNote = $("#rTypeNote");
+const fTypeName = $("#rTypeName");
 const submitBtn = $("#submitBtn");
+const SUBMIT_LABEL = "분양가표 · 내부관람 신청하기";
 
-/* 날짜 최소값 = 오늘 */
-fDate.min = todayISO();
+/* 평면도 카드에서 넘어온 타입은 hidden 값 + 안내 줄로 표시 */
+function setUnit(type) {
+  const v = (type || "").trim();
+  fUnit.value = v || "미정";
+  if (v) {
+    fTypeName.textContent = v;
+    fTypeNote.hidden = false;
+  } else {
+    fTypeNote.hidden = true;
+  }
+}
+setUnit("");
+$$(".js-open-reserve").forEach((a) => {
+  a.addEventListener("click", () => setUnit(a.getAttribute("data-unit") || ""));
+});
+const typeClear = $("#rTypeClear");
+if (typeClear) typeClear.addEventListener("click", () => setUnit(""));
 
 /* 연락처 자동 하이픈 */
 function formatPhone(v) {
@@ -3393,18 +3378,6 @@ fPhone.addEventListener("input", (e) => {
 });
 fName.addEventListener("input", () => clearErr("name"));
 fPhone.addEventListener("input", () => clearErr("phone"));
-fDate.addEventListener("change", () => {
-  clearErr("date");
-  const echo = $("#dateEcho");
-  if (fDate.value) {
-    echo.textContent = prettyDate(fDate.value) + " 방문 희망";
-    echo.classList.add("show");
-  } else {
-    echo.classList.remove("show");
-  }
-});
-fTime.addEventListener("change", () => clearErr("time"));
-fConsent.addEventListener("change", () => clearErr("consent"));
 
 /* 개인정보 내용 보기 */
 const consentMore = $("#consentMore");
@@ -3412,12 +3385,11 @@ const consentBody = $("#consentBody");
 consentMore.addEventListener("click", () => {
   const open = consentBody.classList.toggle("open");
   consentMore.setAttribute("aria-expanded", String(open));
-  consentMore.textContent = open ? "접기" : "내용 보기";
+  consentMore.textContent = open ? "개인정보 수집·이용 접기" : "개인정보 수집·이용";
 });
 
 /* 오류 표시 */
 function boxOf(field) {
-  if (field === "consent") return consentBox;
   const errEl = form.querySelector(`[data-err="${field}"]`);
   return errEl ? errEl.closest(".fld") : null;
 }
@@ -3440,11 +3412,6 @@ function validate() {
   if (fName.value.trim().length < 2) { setErr("name"); firstBad = firstBad || fName; } else clearErr("name");
   if (!(digits.length >= 9 && digits.length <= 11 && digits.startsWith("0"))) { setErr("phone"); firstBad = firstBad || fPhone; } else clearErr("phone");
 
-  const today = todayISO();
-  if (fDate.value && fDate.value < today) { setErr("date"); firstBad = firstBad || fDate; } else clearErr("date");
-  clearErr("time");
-  if (!fConsent.checked) { setErr("consent"); firstBad = firstBad || fConsent; } else clearErr("consent");
-
   if (firstBad) {
     firstBad.focus({ preventScroll: false });
     firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -3455,15 +3422,11 @@ function validate() {
 
 /* 접수 데이터 */
 function collect() {
-  const unit = form.querySelector('input[name="unitType"]:checked');
   return {
     reservationNo: makeNo(),
     name: fName.value.trim(),
     phone: fPhone.value.trim(),
-    visitDate: fDate.value,
-    timeSlot: fTime.value,
-    unitType: unit ? unit.value : "미정",
-    message: fMsg.value.trim(),
+    unitType: fUnit.value || "미정",
     consent: true,
     consentAt: new Date().toISOString(),
     page: location.href,
@@ -3539,9 +3502,7 @@ form.addEventListener("submit", async (e) => {
   const rows = [
     ["성함", data.name],
     ["연락처", data.phone],
-    ["방문 희망일", data.visitDate ? prettyDate(data.visitDate) : "일정 미정"],
-    ["희망 시간대", data.timeSlot || "일정 미정"],
-    ["관심 평형", data.unitType]
+    ["문의 타입", data.unitType]
   ];
 
   try {
@@ -3555,7 +3516,7 @@ form.addEventListener("submit", async (e) => {
           ? { "Content-Type": "text/plain;charset=utf-8" }
           : { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(isFormSubmit
-          ? { _subject: "챔피언스시티 방문예약 · " + data.name + " · " + (data.visitDate || "일정 미정"), ...data }
+          ? { _subject: "챔피언스시티 내부관람·분양가 신청 · " + data.name + " · " + data.unitType, ...data }
           : data)
       });
       if (!res.ok && res.type !== "opaque") throw new Error("HTTP " + res.status);
@@ -3566,16 +3527,16 @@ form.addEventListener("submit", async (e) => {
 
     saveLocal({ ...data, deliveryStatus: "sent" });
     form.reset();
-    $("#dateEcho").classList.remove("show");
-    clearErr("name"); clearErr("phone"); clearErr("date"); clearErr("time"); clearErr("consent");
+    setUnit("");
+    clearErr("name"); clearErr("phone");
 
     openModal({
       ok: true,
-      title: "방문예약이 접수되었습니다",
+      title: "신청이 접수되었습니다",
       no: "접수번호 " + data.reservationNo,
-      body: data.name + "님, 방문예약 신청이 정상 접수되었습니다.\n담당자가 확인 후 순차적으로 연락드립니다.",
+      body: data.name + "님, 신청이 정상 접수되었습니다.\n분양가표·잔여 현황을 문자로 보내드리고, 담당자가 확인 후 연락드립니다.",
       rows,
-      note: "※ 방문 가능 시간은 확인 후 개별 안내드립니다. 급하신 경우 " + TEL_DISPLAY + "로 연락 주세요."
+      note: "※ 급하신 경우 " + TEL_DISPLAY + " 로 연락 주시면 바로 안내드립니다."
     });
   } catch (err) {
     // 서버 전송에 실패해도 상담 내역을 이 브라우저에 남겨 둡니다(?list=1 에서 '미전송'으로 표시)
@@ -3591,7 +3552,7 @@ form.addEventListener("submit", async (e) => {
   } finally {
     submitBtn.disabled = false;
     submitBtn.classList.remove("loading");
-    submitBtn.querySelector("span:not(.sp)").textContent = "방문예약 신청하기";
+    submitBtn.querySelector("span:not(.sp)").textContent = SUBMIT_LABEL;
   }
 });
 
@@ -3611,13 +3572,11 @@ function renderAdmin() {
     $("#aTable").innerHTML = '<p style="color:#8d8d8d;font-size:13px">아직 저장된 접수 내역이 없습니다.</p>';
     return;
   }
-  const head = "<tr><th>접수번호</th><th>전송</th><th>성함</th><th>연락처</th><th>방문일</th><th>시간대</th><th>평형</th><th>문의</th></tr>";
+  const head = "<tr><th>접수번호</th><th>전송</th><th>성함</th><th>연락처</th><th>문의 타입</th></tr>";
   const body = rows.map(r => `<tr>
     <td>${r.reservationNo || ""}</td>
     <td style="white-space:nowrap;color:${r.deliveryStatus === 'failed' ? '#c0392b' : '#5c8a52'}">${r.deliveryStatus === 'failed' ? '미전송' : '완료'}</td>
-    <td>${r.name || ""}</td><td>${r.phone || ""}</td>
-    <td>${prettyDate(r.visitDate)}</td><td>${r.timeSlot || ""}</td><td>${r.unitType || ""}</td>
-    <td style="max-width:240px">${(r.message || "").replace(/</g, "&lt;")}</td></tr>`).join("");
+    <td>${r.name || ""}</td><td>${r.phone || ""}</td><td>${r.unitType || ""}</td></tr>`).join("");
   $("#aTable").innerHTML = `<table>${head}${body}</table>`;
 }
 $("#aClose").addEventListener("click", () => {
@@ -3627,14 +3586,14 @@ $("#aClose").addEventListener("click", () => {
 });
 $("#aCopy").addEventListener("click", async () => {
   const rows = getStore();
-  const text = rows.map(r => [r.reservationNo, r.name, r.phone, r.visitDate, r.timeSlot, r.unitType, (r.message || "").replace(/\n/g, " ")].join("\t")).join("\n");
+  const text = rows.map(r => [r.reservationNo, r.name, r.phone, r.unitType].join("\t")).join("\n");
   try { await navigator.clipboard.writeText(text); alert("복사했습니다."); } catch (e) { alert("복사할 수 없습니다. 표를 직접 선택해 주세요."); }
 });
 $("#aCsv").addEventListener("click", () => {
   const rows = getStore();
   const esc = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
-  const csv = ["접수번호,성함,연락처,방문일,시간대,평형,문의"]
-    .concat(rows.map(r => [r.reservationNo, r.name, r.phone, r.visitDate, r.timeSlot, r.unitType, (r.message || "").replace(/\n/g, " ")].map(esc).join(",")))
+  const csv = ["접수번호,성함,연락처,문의타입"]
+    .concat(rows.map(r => [r.reservationNo, r.name, r.phone, r.unitType].map(esc).join(",")))
     .join("\n");
   const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a");
@@ -3739,14 +3698,7 @@ $("#aClear").addEventListener("click", () => {
 
   selectGroup(0);
 
-  /* 선택한 세부 타입을 예약 폼 문의사항에 함께 전달 */
-  if (cta) {
-    cta.addEventListener("click", function () {
-      var t = cta.getAttribute("data-unit") || "";
-      var msg = document.getElementById("rMsg");
-      if (msg && !msg.value.trim()) msg.value = "희망 타입: " + t;
-    });
-  }
+  /* 선택한 세부 타입은 예약 폼 공통 핸들러(setUnit)가 hidden 값으로 전달 */
 })();
 </script>
 <script>
@@ -3875,17 +3827,7 @@ $("#aClear").addEventListener("click", () => {
     });
     pick(0);
 
-    /* '이 타입 방문예약' → 예약 폼 관심 평형 선택 */
-    Array.prototype.forEach.call(document.querySelectorAll("[data-unit].js-open-reserve"), function (c) {
-      c.addEventListener("click", function () {
-        var v = c.getAttribute("data-unit") || "";
-        var key = v.charAt(0) === "2" ? "PENT" : v.replace(/[^0-9]/g, "").slice(0, 3);
-        var radios = document.querySelectorAll('input[name="unitType"]');
-        Array.prototype.forEach.call(radios, function (r) {
-          if (r.value === key + "㎡" || r.value === "PENT" && key === "PENT") r.checked = true;
-        });
-      });
-    });
+    /* '이 타입 방문예약' → 예약 폼 타입 자동 태그는 공통 .js-open-reserve 핸들러(setUnit)에서 처리 */
   });
 })();
 
