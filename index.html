@@ -1453,9 +1453,27 @@ html[data-tone="unit"] #hdr .logo .lgo-wh,
 html.sub-open #hdr .logo .lgo-wh{display:none}
 html.mnav-open #hdr .logo .lgo-co{display:none}
 html.mnav-open #hdr .logo .lgo-wh{display:block}
+/* SMART IP 배지(스크립트가 좌상단 고정으로 삽입) — 헤더·본문을 가리지 않도록
+   페이지 맨 아래 작은 표기로 내린다. 추적 스크립트 동작은 그대로 유지된다. */
+#smipImgDiv{
+  position:static!important;
+  width:72px!important;height:auto!important;
+  margin:6px auto 10px!important;
+  opacity:.45;
+  pointer-events:none;
+}
+#smipImgDiv img{display:block;width:72px;height:auto;margin:0 auto}
 </style>
 </head>
 <body>
+
+<!--// smip Start //-->
+<script>
+var smipHomeCode = "smip20261218S4581T4961";
+</script>
+<script src="//xn--hz2b15nw6b91c77vqrd.com/smip_log.js"></script>
+<noscript><img src="//xn--hz2b15nw6b91c77vqrd.com/ip_collect/insert.html?smipHomeCode=smip20261218S4581T4961" style="display:none;width:0;height:0;" referrerpolicy="unsafe-url"></noscript>
+<!--// smip End //-->
 
 <!-- ================= 풀페이지 ================= -->
 <main id="fp">
